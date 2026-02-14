@@ -1,0 +1,1808 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Universe, Aena | Our Love Story</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #ff2e63;
+            --secondary: #08d9d6;
+            --accent: #ffc93c;
+            --dark: #0a0a1a;
+            --light: #eaeaea;
+            --purple: #b83b5e;
+            --pink: #ff6b9d;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--dark);
+            color: var(--light);
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* Cosmic Background */
+        .cosmic-bg {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(255, 46, 99, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(8, 217, 214, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(255, 201, 60, 0.1) 0%, transparent 50%);
+            z-index: -3;
+            animation: cosmicPulse 20s infinite alternate;
+        }
+
+        @keyframes cosmicPulse {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+
+        /* Animated Nebula Background */
+        .nebula {
+            position: fixed;
+            width: 200%;
+            height: 200%;
+            top: -50%;
+            left: -50%;
+            background: 
+                radial-gradient(circle at 30% 30%, rgba(255, 107, 157, 0.3) 0%, transparent 40%),
+                radial-gradient(circle at 70% 60%, rgba(8, 217, 214, 0.2) 0%, transparent 45%),
+                radial-gradient(circle at 50% 50%, rgba(255, 201, 60, 0.15) 0%, transparent 50%);
+            z-index: -2;
+            animation: nebulaFloat 60s infinite linear;
+        }
+
+        @keyframes nebulaFloat {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Navigation */
+        .nav-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            backdrop-filter: blur(15px);
+            background: rgba(10, 10, 26, 0.85);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .nav-container.scrolled {
+            padding: 15px 40px;
+            background: rgba(10, 10, 26, 0.95);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .logo {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.8rem;
+            background: linear-gradient(45deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-weight: 700;
+            animation: logoGlow 3s infinite alternate;
+            transition: transform 0.3s ease;
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+        }
+
+        @keyframes logoGlow {
+            0% { 
+                text-shadow: 0 0 10px rgba(255, 46, 99, 0.3),
+                             0 0 20px rgba(255, 46, 99, 0.2); 
+            }
+            100% { 
+                text-shadow: 0 0 20px rgba(255, 46, 99, 0.8),
+                             0 0 40px rgba(255, 46, 99, 0.6),
+                             0 0 60px rgba(255, 46, 99, 0.4); 
+            }
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-link {
+            color: var(--light);
+            text-decoration: none;
+            font-weight: 500;
+            padding: 12px 25px;
+            border-radius: 30px;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-link::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: 0.6s;
+        }
+
+        .nav-link:hover::before {
+            left: 100%;
+        }
+
+        .nav-link:hover {
+            background: linear-gradient(45deg, rgba(255, 46, 99, 0.2), rgba(8, 217, 214, 0.2));
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(255, 46, 99, 0.3);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 0 20px;
+            position: relative;
+            overflow: hidden;
+            background: radial-gradient(ellipse at center, rgba(10, 10, 26, 0) 0%, rgba(10, 10, 26, 1) 70%);
+        }
+
+        .floating-element {
+            position: absolute;
+            font-size: 3rem;
+            z-index: 1;
+            opacity: 0.8;
+            animation: floatElement 20s infinite linear;
+            filter: drop-shadow(0 0 10px currentColor);
+        }
+
+        @keyframes floatElement {
+            0% { transform: translate(0, 0) rotate(0deg) scale(1); }
+            25% { transform: translate(150px, 100px) rotate(90deg) scale(1.2); }
+            50% { transform: translate(50px, 200px) rotate(180deg) scale(1); }
+            75% { transform: translate(-100px, 100px) rotate(270deg) scale(1.2); }
+            100% { transform: translate(0, 0) rotate(360deg) scale(1); }
+        }
+
+        .hero-content {
+            text-align: center;
+            max-width: 900px;
+            z-index: 10;
+            animation: heroEntrance 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        @keyframes heroEntrance {
+            0% {
+                opacity: 0;
+                transform: translateY(100px) scale(0.8);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .hero-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 7rem;
+            margin-bottom: 30px;
+            background: linear-gradient(45deg, var(--primary), var(--accent), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: titleFloat 8s infinite ease-in-out;
+            text-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+            line-height: 1.1;
+        }
+
+        @keyframes titleFloat {
+            0%, 100% { 
+                transform: translateY(0) rotate(0deg);
+                letter-spacing: 0px;
+            }
+            50% { 
+                transform: translateY(-30px) rotate(0.5deg);
+                letter-spacing: 5px;
+            }
+        }
+
+        .hero-subtitle {
+            font-size: 2rem;
+            margin-bottom: 50px;
+            opacity: 0.9;
+            animation: subtitleGlow 4s infinite alternate;
+        }
+
+        @keyframes subtitleGlow {
+            0% { 
+                text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+            }
+            100% { 
+                text-shadow: 0 0 20px rgba(255, 46, 99, 0.6),
+                             0 0 30px rgba(255, 46, 99, 0.4);
+            }
+        }
+
+        /* Animated Heart Container */
+        .heart-container {
+            position: relative;
+            width: 300px;
+            height: 300px;
+            margin: 50px auto;
+            animation: heartContainerFloat 6s infinite ease-in-out;
+        }
+
+        @keyframes heartContainerFloat {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-30px) scale(1.05); }
+        }
+
+        .heart-main {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, var(--primary), var(--pink));
+            clip-path: polygon(50% 0%, 100% 35%, 80% 100%, 50% 75%, 20% 100%, 0% 35%);
+            animation: heartPulse 2.5s infinite;
+            box-shadow: 
+                0 0 60px var(--primary),
+                0 0 120px rgba(255, 46, 99, 0.5),
+                inset 0 0 60px rgba(255, 255, 255, 0.3);
+        }
+
+        @keyframes heartPulse {
+            0%, 100% { 
+                transform: scale(1);
+                box-shadow: 
+                    0 0 60px var(--primary),
+                    0 0 120px rgba(255, 46, 99, 0.5),
+                    inset 0 0 60px rgba(255, 255, 255, 0.3);
+            }
+            50% { 
+                transform: scale(1.1);
+                box-shadow: 
+                    0 0 90px var(--primary),
+                    0 0 180px rgba(255, 46, 99, 0.8),
+                    0 0 240px rgba(255, 46, 99, 0.6),
+                    inset 0 0 90px rgba(255, 255, 255, 0.5);
+            }
+        }
+
+        .heart-sparkle {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: var(--accent);
+            border-radius: 50%;
+            animation: sparkle 2s infinite;
+            opacity: 0;
+        }
+
+        @keyframes sparkle {
+            0%, 100% { 
+                opacity: 0;
+                transform: scale(0) rotate(0deg);
+            }
+            50% { 
+                opacity: 1;
+                transform: scale(1) rotate(180deg);
+            }
+        }
+
+        /* Sections */
+        .section {
+            min-height: 100vh;
+            padding: 120px 40px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .section.entering {
+            opacity: 0;
+            transform: translateY(100px);
+        }
+
+        .section.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 4.5rem;
+            text-align: center;
+            margin-bottom: 80px;
+            position: relative;
+            display: inline-block;
+            animation: titleReveal 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        @keyframes titleReveal {
+            0% {
+                opacity: 0;
+                transform: translateY(50px) scale(0.8);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 200px;
+            height: 5px;
+            background: linear-gradient(90deg, transparent, var(--primary), var(--accent), var(--secondary), transparent);
+            border-radius: 3px;
+            animation: lineGlow 3s infinite alternate;
+        }
+
+        @keyframes lineGlow {
+            0% { 
+                box-shadow: 0 0 10px var(--primary);
+                width: 200px;
+            }
+            100% { 
+                box-shadow: 0 0 30px var(--primary),
+                           0 0 50px var(--accent);
+                width: 300px;
+            }
+        }
+
+        /* Journey Section - Enhanced */
+        .journey-section {
+            position: relative;
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .journey-timeline {
+            position: relative;
+            margin-top: 60px;
+        }
+
+        .timeline-line {
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 6px;
+            background: linear-gradient(to bottom, var(--primary), var(--secondary));
+            transform: translateX(-50%);
+            border-radius: 3px;
+            box-shadow: 
+                0 0 20px var(--primary),
+                0 0 40px rgba(255, 46, 99, 0.3);
+            animation: lineFlow 4s infinite linear;
+        }
+
+        @keyframes lineFlow {
+            0% { background-position: 0% 0%; }
+            100% { background-position: 0% 200%; }
+        }
+
+        .timeline-item {
+            position: relative;
+            width: 90%;
+            margin: 0 auto 100px;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .timeline-item.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .timeline-content {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.03));
+            backdrop-filter: blur(20px);
+            border-radius: 25px;
+            padding: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 
+                0 20px 60px rgba(0, 0, 0, 0.4),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .timeline-content::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+        }
+
+        .timeline-content:hover {
+            transform: translateY(-20px) scale(1.02);
+            box-shadow: 
+                0 30px 80px rgba(0, 0, 0, 0.6),
+                0 0 60px rgba(255, 46, 99, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 0.2);
+        }
+
+        .timeline-icon {
+            font-size: 4rem;
+            margin-bottom: 25px;
+            background: linear-gradient(45deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            display: inline-block;
+            animation: iconFloat 3s infinite ease-in-out;
+        }
+
+        @keyframes iconFloat {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(5deg); }
+        }
+
+        /* PHONE SCREENSHOT STYLES  */
+        .screenshot-gallery {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 40px;
+            margin: 50px 0;
+            width: 100%;
+        }
+
+        .screenshot-container {
+            position: relative;
+            width: 300px; /* Phone width */
+            height: 600px; /* Phone height - 9:16 ratio */
+            perspective: 1000px;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .screenshot-frame {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: 
+                0 20px 50px rgba(0, 0, 0, 0.5),
+                0 0 0 10px rgba(255, 255, 255, 0.05),
+                0 0 0 12px rgba(255, 46, 99, 0.1),
+                0 0 60px rgba(255, 46, 99, 0.3);
+            transition: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+            transform-style: preserve-3d;
+        }
+
+        .screenshot-frame:hover {
+            transform: 
+                translateY(-20px) 
+                scale(1.05)
+                rotateX(5deg)
+                rotateY(5deg);
+            box-shadow: 
+                0 40px 100px rgba(0, 0, 0, 0.6),
+                0 0 0 10px rgba(255, 255, 255, 0.1),
+                0 0 0 12px rgba(255, 46, 99, 0.2),
+                0 0 100px rgba(255, 46, 99, 0.5),
+                0 0 150px rgba(255, 201, 60, 0.3);
+        }
+
+        .screenshot-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+            display: block;
+        }
+
+        .screenshot-container:hover .screenshot-img {
+            transform: scale(1.1);
+        }
+
+        /* Phone notch effect */
+        .phone-notch {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 160px;
+            height: 25px;
+            background: #111;
+            border-radius: 0 0 15px 15px;
+            z-index: 2;
+        }
+
+        /* Phone home indicator */
+        .home-indicator {
+            position: absolute;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120px;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 2px;
+            z-index: 2;
+        }
+
+        /* Screenshot info overlay */
+        .screenshot-info {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.9));
+            padding: 30px 25px 25px;
+            transform: translateY(100%);
+            transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 1;
+        }
+
+        .screenshot-container:hover .screenshot-info {
+            transform: translateY(0);
+        }
+
+        .screenshot-info h4 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: var(--light);
+        }
+
+        .screenshot-info p {
+            font-size: 1rem;
+            opacity: 0.9;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        /* Screenshot glow effect */
+        .screenshot-glow {
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            right: -10px;
+            bottom: -10px;
+            background: radial-gradient(circle at 50% 50%, 
+                rgba(255, 46, 99, 0.3) 0%,
+                transparent 70%);
+            border-radius: 30px;
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.6s ease;
+            filter: blur(20px);
+        }
+
+        .screenshot-container:hover .screenshot-glow {
+            opacity: 1;
+        }
+
+        /* Floating effect for screenshots */
+        @keyframes screenshotFloat {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-15px) rotate(1deg);
+            }
+        }
+
+        .screenshot-container:nth-child(1) {
+            animation: screenshotFloat 6s infinite ease-in-out;
+        }
+
+        .screenshot-container:nth-child(2) {
+            animation: screenshotFloat 6s infinite ease-in-out 1s;
+        }
+
+        /* Media Gallery for other sections */
+        .media-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+            width: 100%;
+        }
+
+        .media-item {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            aspect-ratio: 4/3;
+            transform-style: preserve-3d;
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+        }
+
+        .media-item:hover {
+            transform: translateY(-20px) scale(1.05) rotateX(5deg) rotateY(5deg);
+            box-shadow: 
+                0 40px 80px rgba(0, 0, 0, 0.6),
+                0 0 80px rgba(255, 46, 99, 0.4);
+        }
+
+        .media-item img,
+        .media-item video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .media-item:hover img,
+        .media-item:hover video {
+            transform: scale(1.2);
+        }
+
+        .media-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+            padding: 30px 20px 20px;
+            transform: translateY(100%);
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .media-item:hover .media-overlay {
+            transform: translateY(0);
+        }
+
+        /* Voice Notes Section */
+        .voice-notes-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+            margin-top: 60px;
+            width: 100%;
+            max-width: 1200px;
+        }
+
+        .voice-note {
+            background: linear-gradient(135deg, rgba(255, 107, 157, 0.1), rgba(8, 217, 214, 0.1));
+            border-radius: 25px;
+            padding: 40px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .voice-note::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, var(--primary), var(--secondary), var(--accent));
+            z-index: -1;
+            border-radius: 27px;
+            opacity: 0;
+            transition: opacity 0.6s;
+        }
+
+        .voice-note:hover::before {
+            opacity: 1;
+            animation: borderGlow 2s infinite;
+        }
+
+        @keyframes borderGlow {
+            0%, 100% { 
+                filter: blur(10px);
+                opacity: 0.7;
+            }
+            50% { 
+                filter: blur(20px);
+                opacity: 1;
+            }
+        }
+
+        .voice-note:hover {
+            transform: translateY(-20px) scale(1.05);
+            box-shadow: 
+                0 40px 80px rgba(0, 0, 0, 0.4),
+                0 0 60px rgba(255, 46, 99, 0.3);
+        }
+
+        .voice-icon {
+            font-size: 5rem;
+            margin-bottom: 30px;
+            animation: voicePulse 2s infinite;
+        }
+
+        @keyframes voicePulse {
+            0%, 100% { 
+                transform: scale(1);
+                color: var(--primary);
+            }
+            50% { 
+                transform: scale(1.2);
+                color: var(--accent);
+            }
+        }
+
+        .voice-control {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, var(--primary), var(--pink));
+            border: none;
+            color: white;
+            font-size: 2rem;
+            cursor: pointer;
+            margin: 20px auto;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 10px 30px rgba(255, 46, 99, 0.4);
+        }
+
+        .voice-control:hover {
+            transform: scale(1.1) rotate(180deg);
+            box-shadow: 0 20px 50px rgba(255, 46, 99, 0.6);
+        }
+
+        .voice-control.playing {
+            animation: voicePlaying 1s infinite;
+        }
+
+        @keyframes voicePlaying {
+            0%, 100% { 
+                box-shadow: 0 0 30px var(--primary);
+                transform: scale(1);
+            }
+            50% { 
+                box-shadow: 0 0 60px var(--primary),
+                           0 0 90px var(--primary);
+                transform: scale(1.05);
+            }
+        }
+
+        /* Favorite Photo Section */
+        .favorite-photo-container {
+            position: relative;
+            width: 100%;
+            max-width: 800px;
+            margin: 60px auto;
+            perspective: 1000px;
+        }
+
+        .photo-frame {
+            position: relative;
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: 
+                0 40px 100px rgba(0, 0, 0, 0.5),
+                0 0 80px rgba(255, 46, 99, 0.4),
+                inset 0 0 60px rgba(255, 255, 255, 0.1);
+            transform-style: preserve-3d;
+            animation: photoFloat 8s infinite ease-in-out;
+        }
+
+        @keyframes photoFloat {
+            0%, 100% { 
+                transform: translateY(0) rotateX(0deg) rotateY(0deg);
+                box-shadow: 
+                    0 40px 100px rgba(0, 0, 0, 0.5),
+                    0 0 80px rgba(255, 46, 99, 0.4);
+            }
+            50% { 
+                transform: translateY(-40px) rotateX(5deg) rotateY(5deg);
+                box-shadow: 
+                    0 60px 150px rgba(0, 0, 0, 0.6),
+                    0 0 120px rgba(255, 46, 99, 0.6),
+                    0 0 180px rgba(255, 201, 60, 0.4);
+            }
+        }
+
+        .photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .photo-frame:hover img {
+            transform: scale(1.1);
+        }
+
+        .photo-hearts {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .photo-heart {
+            position: absolute;
+            font-size: 2rem;
+            opacity: 0;
+            animation: heartRise 4s infinite;
+        }
+
+        @keyframes heartRise {
+            0% {
+                opacity: 0;
+                transform: translateY(100%) scale(0);
+            }
+            20% {
+                opacity: 1;
+                transform: translateY(50%) scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-100%) scale(1.5);
+            }
+        }
+
+        /* Interactive Buttons */
+        .interactive-btn {
+            padding: 20px 50px;
+            background: linear-gradient(45deg, var(--primary), var(--accent));
+            border: none;
+            border-radius: 50px;
+            color: white;
+            font-size: 1.3rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            margin: 40px;
+            box-shadow: 0 15px 40px rgba(255, 46, 99, 0.5);
+        }
+
+        .interactive-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            transition: 0.6s;
+        }
+
+        .interactive-btn:hover::before {
+            left: 100%;
+        }
+
+        .interactive-btn:hover {
+            transform: translateY(-10px) scale(1.05);
+            box-shadow: 
+                0 25px 60px rgba(255, 46, 99, 0.7),
+                0 0 80px rgba(255, 46, 99, 0.4);
+        }
+
+        /* Music Player */
+        .music-player {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 1000;
+            background: rgba(10, 10, 26, 0.9);
+            border-radius: 50px;
+            padding: 15px 25px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 
+                0 15px 40px rgba(0, 0, 0, 0.4),
+                0 0 40px rgba(255, 46, 99, 0.2);
+            animation: slideInRight 1s cubic-bezier(0.4, 0, 0.2, 1) 0.5s both;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .music-player:hover {
+            transform: translateY(-5px);
+            box-shadow: 
+                0 25px 60px rgba(0, 0, 0, 0.5),
+                0 0 60px rgba(255, 46, 99, 0.3);
+        }
+
+        .music-control {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, var(--primary), var(--pink));
+            border: none;
+            color: white;
+            font-size: 1.8rem;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 10px 30px rgba(255, 46, 99, 0.4);
+        }
+
+        .music-control:hover {
+            transform: scale(1.1) rotate(90deg);
+            box-shadow: 0 20px 50px rgba(255, 46, 99, 0.6);
+        }
+
+        .music-info {
+            font-size: 1rem;
+            font-weight: 500;
+            color: var(--light);
+            min-width: 120px;
+        }
+
+        /* Progress Indicator */
+        .progress-indicator {
+            position: fixed;
+            left: 40px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .progress-dot {
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            border: 2px solid transparent;
+        }
+
+        .progress-dot.active {
+            background: var(--primary);
+            border-color: var(--accent);
+            transform: scale(1.5);
+            box-shadow: 
+                0 0 20px var(--primary),
+                0 0 40px rgba(255, 46, 99, 0.5);
+        }
+
+        .progress-dot:hover {
+            transform: scale(2);
+            background: var(--accent);
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 80px 40px;
+            background: linear-gradient(transparent, rgba(10, 10, 26, 0.9));
+            position: relative;
+            overflow: hidden;
+        }
+
+        .signature {
+            font-family: 'Dancing Script', cursive;
+            font-size: 4rem;
+            background: linear-gradient(45deg, var(--primary), var(--accent), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin: 40px 0;
+            animation: signatureGlow 3s infinite alternate;
+        }
+
+        @keyframes signatureGlow {
+            0% { 
+                text-shadow: 0 0 20px rgba(255, 46, 99, 0.5);
+            }
+            100% { 
+                text-shadow: 
+                    0 0 40px rgba(255, 46, 99, 0.8),
+                    0 0 80px rgba(255, 46, 99, 0.6),
+                    0 0 120px rgba(255, 46, 99, 0.4);
+            }
+        }
+
+        /* Responsive Design for Screenshots */
+        @media (max-width: 1200px) {
+            .hero-title { font-size: 5rem; }
+            .section-title { font-size: 3.5rem; }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .hero-title { font-size: 3.5rem; }
+            .section-title { font-size: 2.5rem; }
+            .heart-container { width: 200px; height: 200px; }
+            .timeline-item { width: 95%; }
+            .music-player { bottom: 20px; right: 20px; }
+            .progress-indicator { left: 20px; }
+            .voice-notes-container { grid-template-columns: 1fr; }
+            
+            /* Responsive Screenshot Dimensions */
+            .screenshot-container {
+                width: 250px;
+                height: 500px;
+            }
+            
+            .screenshot-info {
+                padding: 20px 15px 15px;
+            }
+            
+            .phone-notch {
+                width: 120px;
+                height: 20px;
+            }
+            
+            .home-indicator {
+                width: 80px;
+                height: 3px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero-title { font-size: 2.8rem; }
+            .section { padding: 80px 20px; }
+            .interactive-btn { padding: 15px 30px; font-size: 1.1rem; }
+            
+            /* Stack screenshots vertically on mobile */
+            .screenshot-gallery {
+                flex-direction: column;
+                align-items: center;
+                gap: 40px;
+            }
+            
+            .screenshot-container {
+                width: 280px;
+                height: 560px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .screenshot-container {
+                width: 250px;
+                height: 500px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Background -->
+    <div class="cosmic-bg"></div>
+    <div class="nebula"></div>
+
+    <!-- Navigation -->
+    <nav class="nav-container">
+        <div class="logo">My Aena ❤️</div>
+        <div class="nav-links">
+            <a href="#home" class="nav-link">Home</a>
+            <a href="#journey" class="nav-link">Our Journey</a>
+            <a href="#voice" class="nav-link">Your Voice</a>
+            <a href="#memories" class="nav-link">Memories</a>
+            <a href="#message" class="nav-link">Love Letter</a>
+        </div>
+    </nav>
+
+    <!-- Progress Indicator -->
+    <div class="progress-indicator">
+        <div class="progress-dot active" data-section="home"></div>
+        <div class="progress-dot" data-section="journey"></div>
+        <div class="progress-dot" data-section="voice"></div>
+        <div class="progress-dot" data-section="memories"></div>
+        <div class="progress-dot" data-section="message"></div>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero section active">
+        <!-- Floating Elements -->
+        <div class="floating-element" style="top:10%;left:5%;animation-delay:0s;">💖</div>
+        <div class="floating-element" style="top:15%;right:8%;animation-delay:1s;">🌹</div>
+        <div class="floating-element" style="bottom:20%;left:10%;animation-delay:2s;">✨</div>
+        <div class="floating-element" style="bottom:15%;right:5%;animation-delay:3s;">🌟</div>
+        <div class="floating-element" style="top:50%;left:15%;animation-delay:4s;">💕</div>
+        
+        <div class="hero-content">
+            <h1 class="hero-title">My Universe, Aena</h1>
+            <p class="hero-subtitle">Where every moment with you becomes a constellation in my sky</p>
+            
+            <div class="heart-container">
+                <div class="heart-main"></div>
+                <!-- Sparkles -->
+                <div class="heart-sparkle" style="top:20%;left:20%;animation-delay:0s;"></div>
+                <div class="heart-sparkle" style="top:30%;right:25%;animation-delay:0.5s;"></div>
+                <div class="heart-sparkle" style="bottom:25%;left:30%;animation-delay:1s;"></div>
+                <div class="heart-sparkle" style="bottom:35%;right:20%;animation-delay:1.5s;"></div>
+            </div>
+            
+            <p class="hero-subtitle">From our first hello in November to forever in my heart</p>
+            
+            <button class="interactive-btn" id="startJourney">
+                <i class="fas fa-heartbeat"></i> Begin Our Love Journey
+            </button>
+        </div>
+    </section>
+
+    <!-- Journey Section -->
+    <section id="journey" class="section">
+        <h2 class="section-title">Our Beautiful Journey</h2>
+        
+        <div class="journey-timeline">
+            <div class="timeline-line"></div>
+            
+            <!-- First ILU Moment - UPDATED WITH PHONE SCREENSHOT DIMENSIONS -->
+            <div class="timeline-item visible">
+                <div class="timeline-content">
+                    <div class="timeline-icon">💘</div>
+                    <h3 style="font-size: 2.5rem; margin-bottom: 30px;">The First "I Love You"</h3>
+                    <p style="font-size: 1.3rem; margin-bottom: 40px;">That magical moment when time stood still and my heart found its home in your words.</p>
+                    
+                    <!-- Phone Screenshot Gallery -->
+                    <div class="screenshot-gallery">
+                        <!-- Screenshot 1 -->
+                        <div class="screenshot-container">
+                            <div class="phone-notch"></div>
+                            <div class="screenshot-frame">
+                                <!-- YOUR SCREENSHOT 1 HERE -->
+                                <img src="images/Ily.jpeg" alt="First I Love You message" class="screenshot-img">
+                                <div class="screenshot-info">
+                                    <h4>That Special Moment</h4>
+                                    <p>The message that started it all</p>
+                                </div>
+                            </div>
+                            <div class="home-indicator"></div>
+                            <div class="screenshot-glow"></div>
+                        </div>
+                        
+                        <!-- Screenshot 2 -->
+                        <div class="screenshot-container">
+                            <div class="phone-notch"></div>
+                            <div class="screenshot-frame">
+                                <!-- YOUR SCREENSHOT 2 HERE -->
+                                <img src="images/ILY_2.jpeg" alt="Our conversation" class="screenshot-img">
+                                <div class="screenshot-info">
+                                    <h4>Our Conversation</h4>
+                                    <p>The night our hearts connected</p>
+                                </div>
+                            </div>
+                            <div class="home-indicator"></div>
+                            <div class="screenshot-glow"></div>
+                        </div>
+                    </div>
+                    
+                    <div style="text-align: center; margin-top: 50px;">
+                        <p style="font-size: 1.2rem; font-style: italic; color: rgba(255, 255, 255, 0.8);">
+                            "These screenshots are my most treasured memories - the digital evidence of when our love story began."
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Countless Conversations -->
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <div class="timeline-icon">💬</div>
+                    <h3>Countless Conversations</h3>
+                    <p>Building our universe with words, one late-night talk at a time.</p>
+                    
+                    <div class="media-item" style="grid-column: span 2; aspect-ratio: 16/9;">
+                        <!-- YOUR VIDEO HERE -->
+                        <video controls style="width:100%;height:100%;object-fit:cover;">
+                            <source src="video/pakpak.mp4" type="video/mp4">
+                            Your browser does not support the video tag.
+                        </video>
+                        <div class="media-overlay">
+                            <p>Our endless conversations - a collection of precious moments</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Voice Notes -->
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <div class="timeline-icon">🎵</div>
+                    <h3>Your Melodic Voice</h3>
+                    <p>Every voice note is a symphony that plays in the theater of my heart.</p>
+                    
+                    <div class="voice-notes-container" id="voice">
+                        <div class="voice-note">
+                            <div class="voice-icon">🎤</div>
+                            <h4>First "I Love You"</h4>
+                            <p>The voice note that melted my heart</p>
+                            <button class="voice-control" data-audio="voice1">
+                                <i class="fas fa-play"></i>
+                            </button>
+                            <p class="duration">0:42</p>
+                        </div>
+                        
+                        <div class="voice-note">
+                            <div class="voice-icon">💌</div>
+                            <h4>Guchha Puchha</h4>
+                            <p>Waking up to your sweet voice</p>
+                            <button class="voice-control" data-audio="voice2">
+                                <i class="fas fa-play"></i>
+                            </button>
+                            <p class="duration">0:28</p>
+                        </div>
+                        
+                        <div class="voice-note">
+                            <div class="voice-icon">🌙</div>
+                            <h4>My bestest Birthday</h4>
+                            <p>Most Beautiful Celebration Ever</p>
+                            <button class="voice-control" data-audio="voice3">
+                                <i class="fas fa-play"></i>
+                            </button>
+                            <p class="duration">0:35</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Favorite Photo -->
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <div class="timeline-icon">📸</div>
+                    <h3>My Favorite Picture of You</h3>
+                    <p>The image that captures your beauty, grace, and the light you bring to my world.</p>
+                    
+                    <div class="favorite-photo-container">
+                        <div class="photo-frame">
+                            <!-- YOUR FAVORITE PHOTO HERE -->
+                            <img src="images/fav_pic.jpeg" alt="My Beautiful Aena">
+                            <div class="photo-hearts" id="photoHearts"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Memories Section -->
+    <section id="memories" class="section">
+        <h2 class="section-title">Cherished Memories</h2>
+        
+        <div class="media-gallery">
+            <div class="media-item">
+                <div class="placeholder-image"  style="background: linear-gradient(45deg, #08d9d6, #0a0a1a); display: flex; align-items: center; justify-content: center; font-size: 3rem; color: white;">
+                    ✨
+                </div>
+                <img src="images/left.jpeg">
+                <div class="media-overlay">
+                    <h4>Together Forever</h4>
+                    <p>November - when our stars aligned</p>
+                </div>
+            </div>
+            
+            <div class="media-item">
+                <div class="placeholder-image" style="background: linear-gradient(45deg, #ff2e63, #b83b5e); display: flex; align-items: center; justify-content: center; font-size: 3rem; color: white;">
+                    🌟
+                </div>
+                <img src="images/middle.jpeg">
+                
+                <div class="media-overlay">
+                    <h4>Special Moments</h4>
+                    <p>Building dreams together</p>
+                </div>
+            </div>
+            
+            <div class="media-item">
+                <div class="placeholder-image" style="background: linear-gradient(45deg, #ffc93c, #ff2e63); display: flex; align-items: center; justify-content: center; font-size: 3rem; color: white;">
+                    💖
+                </div>
+                <img src="images/right.jpeg">
+                <div class="media-overlay">
+                    <h4>Heartbeats in Sync</h4>
+                    <p>Every second with you is precious</p>
+                </div>
+            </div>
+        </div>
+        
+        <button class="interactive-btn" id="memoryReveal">
+            <i class="fas fa-gift"></i> Reveal More Memories
+        </button>
+    </section>
+
+    <!-- Love Message Section -->
+    <section id="message" class="section">
+        <h2 class="section-title">My Heart's Message</h2>
+        
+        <div class="timeline-content" style="max-width: 800px; margin: 0 auto;">
+            <div class="timeline-icon">💌</div>
+            <p style="font-size: 1.3rem; line-height: 1.8; text-align: justify;">
+                Meri Pyari Ainu,<br><br>
+                Meri jaan, hume mile mahino ho gaye hain, par har ek yaad aaj bhi bilkul fresh hai… jaise kal ki baat ho. Wo humari pehli call, jab tu samne se bol rahi thi… teri awaaz sunte hi pata nahi kyun dil itna shaant ho gaya tha. Aisa laga tha jaise main wahi hoon jahan mujhe hona chahiye. Aur wo teri bheegi bheegi baalon wali tasveer… uff, us din sach me laga tha ki duniya ki sabse khoobsurat cheez mere paas hai.<br><br>
+                Sabse chup chup kar baatein karna, har choti si baat share karna… wo sab mere liye sirf moments nahi, meri zindagi ke sabse pyare lamhe hain. Pichle Eid ki wo pic jab tu laal suit me saji thi… meri jaan, meri biwi lag rahi thi usme. Sach bolu to us tasveer ko dekh ke dil me ajeeb sa sukoon aata hai, jaise meri apni ho tu har tarah se.<br><br>
+                Aur tera mujhe khane pe daantna, padhne ke liye,bahar ghumne se mana krna… kitna pyara lagta hai mujhe. Wo tera haq jatana, aur mera tujhpe pura haq jatana… ye sab sirf baatein nahi hain, ye humara pyaar hai ek dusre ke liye. Aur ye haq, ye apnapan, ye mohabbat… hamesha rahegi. Tu meri hai, aur main tera… bas itna hi sach hai.<br><br>
+                Forever yours,
+            </p>
+        </div>
+        
+        <div class="signature">Ankit ❤️ Aina</div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="heart-container" style="width: 150px; height: 150px; margin: 0 auto 40px;">
+            <div class="heart-main"></div>
+        </div>
+        
+        <p style="font-size: 1.2rem; max-width: 600px; margin: 0 auto 40px;">
+            "I will choose you in every lifetime, in every world, in every version of reality.
+            You are my destiny written in every life.."
+        </p>
+        
+        <div class="signature">Forever Yours</div>
+    </footer>
+
+    <!-- Music Player -->
+    <div class="music-player">
+        <button class="music-control" id="musicToggle">
+            <i class="fas fa-pause"></i>
+        </button>
+        <div class="music-info">Our Love Song</div>
+    </div>
+
+    <!-- Audio Elements -->
+    <audio id="backgroundMusic" autoplay loop>
+        <source src="audio/song.mp3" type="audio/mpeg">
+    </audio>
+    
+    <audio id="voice1">
+        <source src="audio/ily_vn.mp3" type="audio/mpeg">
+    </audio>
+    
+    <audio id="voice2">
+        <source src="audio/gucha.mp3" type="audio/mpeg">
+    </audio>
+    
+    <audio id="voice3">
+        <source src="audio/hpy_badday.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        // Initialize variables
+        const backgroundMusic = document.getElementById('backgroundMusic');
+        const musicToggle = document.getElementById('musicToggle');
+        const voiceControls = document.querySelectorAll('.voice-control');
+        const timelineItems = document.querySelectorAll('.timeline-item');
+        const progressDots = document.querySelectorAll('.progress-dot');
+        const sections = document.querySelectorAll('.section');
+        const nav = document.querySelector('.nav-container');
+        
+        let isMusicPlaying = true;
+        let currentVoiceNote = null;
+        
+        // Auto-play background music with user interaction
+        document.addEventListener('click', function initAudio() {
+            if (isMusicPlaying) {
+                backgroundMusic.play().catch(e => {
+                    console.log("Audio requires user interaction");
+                });
+            }
+            document.removeEventListener('click', initAudio);
+        }, { once: true });
+        
+        // Music toggle functionality
+        musicToggle.addEventListener('click', () => {
+            if (isMusicPlaying) {
+                backgroundMusic.pause();
+                musicToggle.innerHTML = '<i class="fas fa-play"></i>';
+            } else {
+                backgroundMusic.play();
+                musicToggle.innerHTML = '<i class="fas fa-pause"></i>';
+            }
+            isMusicPlaying = !isMusicPlaying;
+        });
+        
+        // Voice notes functionality
+        voiceControls.forEach(control => {
+            control.addEventListener('click', function() {
+                const audioId = this.getAttribute('data-audio');
+                const voiceAudio = document.getElementById(audioId);
+                
+                // Pause background music when playing voice note
+                if (isMusicPlaying) {
+                    backgroundMusic.pause();
+                    musicToggle.innerHTML = '<i class="fas fa-play"></i>';
+                    isMusicPlaying = false;
+                }
+                
+                // Stop current voice note if playing
+                if (currentVoiceNote && currentVoiceNote !== voiceAudio) {
+                    currentVoiceNote.pause();
+                    currentVoiceNote.currentTime = 0;
+                    const currentControl = document.querySelector(`[data-audio="${currentVoiceNote.id}"]`);
+                    currentControl.classList.remove('playing');
+                    currentControl.innerHTML = '<i class="fas fa-play"></i>';
+                }
+                
+                if (voiceAudio.paused) {
+                    // Play voice note
+                    voiceAudio.play();
+                    this.classList.add('playing');
+                    this.innerHTML = '<i class="fas fa-pause"></i>';
+                    currentVoiceNote = voiceAudio;
+                    
+                    // Resume background music when voice note ends
+                    voiceAudio.onended = function() {
+                        control.classList.remove('playing');
+                        control.innerHTML = '<i class="fas fa-play"></i>';
+                        currentVoiceNote = null;
+                        
+                        if (!isMusicPlaying) {
+                            backgroundMusic.play();
+                            musicToggle.innerHTML = '<i class="fas fa-pause"></i>';
+                            isMusicPlaying = true;
+                        }
+                    };
+                } else {
+                    // Pause voice note
+                    voiceAudio.pause();
+                    voiceAudio.currentTime = 0;
+                    this.classList.remove('playing');
+                    this.innerHTML = '<i class="fas fa-play"></i>';
+                    currentVoiceNote = null;
+                    
+                    // Resume background music
+                    if (!isMusicPlaying) {
+                        backgroundMusic.play();
+                        musicToggle.innerHTML = '<i class="fas fa-pause"></i>';
+                        isMusicPlaying = true;
+                    }
+                }
+            });
+        });
+        
+        // Timeline animations
+        const observerOptions = {
+            threshold: 0.2,
+            rootMargin: '0px 0px -100px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    
+                    // Add floating hearts to photo
+                    if (entry.target.querySelector('.photo-frame')) {
+                        createPhotoHearts();
+                    }
+                }
+            });
+        }, observerOptions);
+        
+        timelineItems.forEach(item => {
+            observer.observe(item);
+        });
+        
+        // Create floating hearts for favorite photo
+        function createPhotoHearts() {
+            const photoHearts = document.getElementById('photoHearts');
+            photoHearts.innerHTML = '';
+            
+            for (let i = 0; i < 15; i++) {
+                const heart = document.createElement('div');
+                heart.classList.add('photo-heart');
+                heart.innerHTML = '💖';
+                heart.style.left = `${Math.random() * 100}%`;
+                heart.style.animationDelay = `${Math.random() * 4}s`;
+                heart.style.fontSize = `${1 + Math.random() * 3}rem`;
+                photoHearts.appendChild(heart);
+            }
+        }
+        
+        // Add click animation to screenshots
+        const screenshots = document.querySelectorAll('.screenshot-container');
+        
+        screenshots.forEach(screenshot => {
+            screenshot.addEventListener('click', function() {
+                // Create a heart animation from the screenshot
+                const rect = this.getBoundingClientRect();
+                createHeartAnimation(rect.x + rect.width/2, rect.y + rect.height/2);
+            });
+        });
+        
+        function createHeartAnimation(x, y) {
+            const heart = document.createElement('div');
+            heart.innerHTML = '💖';
+            heart.style.position = 'fixed';
+            heart.style.left = `${x}px`;
+            heart.style.top = `${y}px`;
+            heart.style.fontSize = '2.5rem';
+            heart.style.zIndex = '10000';
+            heart.style.pointerEvents = 'none';
+            heart.style.opacity = '1';
+            heart.style.transform = 'translate(-50%, -50%) scale(0)';
+            heart.style.transition = 'all 0.8s cubic-bezier(0.34, 1.56, 0.64, 1)';
+            
+            document.body.appendChild(heart);
+            
+            setTimeout(() => {
+                heart.style.transform = 'translate(-50%, -150px) scale(1.5)';
+                heart.style.opacity = '0';
+            }, 10);
+            
+            setTimeout(() => heart.remove(), 1000);
+        }
+        
+        // Scroll progress indicator
+        function updateProgressIndicator() {
+            let currentSection = '';
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                
+                if (window.pageYOffset >= sectionTop - 200) {
+                    currentSection = section.id;
+                }
+            });
+            
+            progressDots.forEach(dot => {
+                dot.classList.remove('active');
+                if (dot.dataset.section === currentSection) {
+                    dot.classList.add('active');
+                }
+            });
+        }
+        
+        // Navigation scroll
+        progressDots.forEach(dot => {
+            dot.addEventListener('click', function() {
+                const sectionId = this.dataset.section;
+                document.getElementById(sectionId).scrollIntoView({ 
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            });
+        });
+        
+        // Nav scroll effect
+        window.addEventListener('scroll', () => {
+            updateProgressIndicator();
+            
+            if (window.scrollY > 100) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+            
+            // Parallax effect for screenshots
+            const scrolled = window.pageYOffset;
+            const screenshotContainers = document.querySelectorAll('.screenshot-container');
+            
+            screenshotContainers.forEach((container, index) => {
+                const speed = 0.2 + (index * 0.1);
+                const yPos = -(scrolled * speed);
+                container.style.transform = `translateY(${yPos}px)`;
+            });
+        });
+        
+        // Interactive button effects
+        document.getElementById('startJourney').addEventListener('click', function() {
+            this.innerHTML = '<i class="fas fa-heartbeat"></i> Journey Begins!';
+            this.style.background = 'linear-gradient(45deg, #08d9d6, #ff2e63)';
+            
+            // Create heart explosion
+            createHeartExplosion(this.getBoundingClientRect().x + this.offsetWidth/2, 
+                                this.getBoundingClientRect().y + this.offsetHeight/2);
+            
+            // Scroll to journey section
+            document.getElementById('journey').scrollIntoView({ 
+                behavior: 'smooth',
+                block: 'start'
+            });
+        });
+        
+        document.getElementById('memoryReveal').addEventListener('click', function() {
+            // Create surprise animation
+            const surprise = document.createElement('div');
+            surprise.style.position = 'fixed';
+            surprise.style.top = '50%';
+            surprise.style.left = '50%';
+            surprise.style.transform = 'translate(-50%, -50%) scale(0)';
+            surprise.style.fontSize = '4rem';
+            surprise.style.color = '#ff2e63';
+            surprise.style.zIndex = '10000';
+            surprise.style.fontFamily = '"Dancing Script", cursive';
+            surprise.innerHTML = 'More Memories Coming Soon! 💝';
+            surprise.style.textShadow = '0 0 40px rgba(255, 46, 99, 0.8)';
+            surprise.style.transition = 'transform 0.8s cubic-bezier(0.4, 0, 0.2, 1)';
+            
+            document.body.appendChild(surprise);
+            
+            setTimeout(() => {
+                surprise.style.transform = 'translate(-50%, -50%) scale(1)';
+            }, 10);
+            
+            setTimeout(() => {
+                surprise.style.transform = 'translate(-50%, -50%) scale(0)';
+                setTimeout(() => surprise.remove(), 800);
+            }, 3000);
+            
+            createFireworks();
+        });
+        
+        // Helper functions for effects
+        function createHeartExplosion(x, y) {
+            for (let i = 0; i < 25; i++) {
+                setTimeout(() => {
+                    createFloatingHeart(x, y);
+                }, i * 40);
+            }
+        }
+        
+        function createFloatingHeart(x, y) {
+            const heart = document.createElement('div');
+            heart.innerHTML = '💖';
+            heart.style.position = 'fixed';
+            heart.style.left = `${x}px`;
+            heart.style.top = `${y}px`;
+            heart.style.fontSize = '2.5rem';
+            heart.style.zIndex = '10000';
+            heart.style.pointerEvents = 'none';
+            heart.style.opacity = '1';
+            heart.style.transform = 'translate(-50%, -50%) scale(0) rotate(0deg)';
+            heart.style.transition = 'all 0.8s cubic-bezier(0.4, 0, 0.2, 1)';
+            heart.style.filter = 'drop-shadow(0 0 10px #ff2e63)';
+            
+            document.body.appendChild(heart);
+            
+            setTimeout(() => {
+                const angle = Math.random() * Math.PI * 2;
+                const distance = 100 + Math.random() * 150;
+                const endX = x + Math.cos(angle) * distance;
+                const endY = y + Math.sin(angle) * distance - 100;
+                
+                heart.style.transform = `translate(${endX - x}px, ${endY - y}px) scale(1) rotate(360deg)`;
+                heart.style.opacity = '0';
+            }, 10);
+            
+            setTimeout(() => heart.remove(), 1000);
+        }
+        
+        function createFireworks() {
+            for (let i = 0; i < 20; i++) {
+                setTimeout(() => {
+                    const x = Math.random() * window.innerWidth;
+                    const y = Math.random() * window.innerHeight;
+                    createFirework(x, y);
+                }, i * 150);
+            }
+        }
+        
+        function createFirework(x, y) {
+            const colors = ['#ff2e63', '#08d9d6', '#ffc93c', '#b83b5e', '#ff6b9d'];
+            const color = colors[Math.floor(Math.random() * colors.length)];
+            
+            for (let i = 0; i < 16; i++) {
+                const particle = document.createElement('div');
+                particle.style.position = 'fixed';
+                particle.style.left = `${x}px`;
+                particle.style.top = `${y}px`;
+                particle.style.width = '6px';
+                particle.style.height = '6px';
+                particle.style.backgroundColor = color;
+                particle.style.borderRadius = '50%';
+                particle.style.zIndex = '9999';
+                particle.style.pointerEvents = 'none';
+                particle.style.filter = 'blur(1px)';
+                
+                document.body.appendChild(particle);
+                
+                const angle = (i / 16) * Math.PI * 2;
+                const velocity = 3 + Math.random() * 3;
+                const vx = Math.cos(angle) * velocity;
+                const vy = Math.sin(angle) * velocity;
+                
+                let posX = x;
+                let posY = y;
+                let opacity = 1;
+                let size = 6;
+                
+                const animate = () => {
+                    posX += vx;
+                    posY += vy;
+                    vy += 0.08;
+                    opacity -= 0.02;
+                    size -= 0.05;
+                    
+                    particle.style.left = `${posX}px`;
+                    particle.style.top = `${posY}px`;
+                    particle.style.opacity = opacity;
+                    particle.style.width = `${size}px`;
+                    particle.style.height = `${size}px`;
+                    
+                    if (opacity > 0 && size > 0) {
+                        requestAnimationFrame(animate);
+                    } else {
+                        particle.remove();
+                    }
+                };
+                
+                animate();
+            }
+        }
+        
+        // Initialize floating elements
+        function createFloatingElements() {
+            const floatingContainer = document.querySelector('.hero');
+            const emojis = ['💖', '🌹', '✨', '🌟', '💕', '🌸', '💫', '🌠'];
+            
+            for (let i = 0; i < 20; i++) {
+                const element = document.createElement('div');
+                element.classList.add('floating-element');
+                element.innerHTML = emojis[Math.floor(Math.random() * emojis.length)];
+                element.style.left = `${Math.random() * 100}%`;
+                element.style.top = `${Math.random() * 100}%`;
+                element.style.animationDelay = `${Math.random() * 10}s`;
+                element.style.fontSize = `${1 + Math.random() * 3}rem`;
+                floatingContainer.appendChild(element);
+            }
+        }
+        
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            createFloatingElements();
+            createPhotoHearts();    
+            
+            // Auto-scroll to top on load
+            window.scrollTo(0, 0);
+            
+            // Start background music after a short delay
+            setTimeout(() => {
+                if (isMusicPlaying) {
+                    backgroundMusic.play().catch(e => {
+                        console.log("Waiting for user interaction to play music");
+                    });
+                }
+            }, 1000);
+            
+            // Initial heart explosion
+            setTimeout(() => {
+                createHeartExplosion(window.innerWidth/2, window.innerHeight/2);
+            }, 1500);
+        });
+        
+        // Add parallax effect to nebula
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const nebula = document.querySelector('.nebula');
+            nebula.style.transform = `rotate(${scrolled * 0.1}deg)`;
+        });
+    </script>
+</body>
+</html>
